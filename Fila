@@ -1,0 +1,59 @@
+
+# Importa a biblioteca heapq para trabalhar com filas de prioridade
+import heapq
+
+
+# Cria uma fila vazia de solicitações
+fila = []
+
+
+# Função para adicionar uma solicitação à fila
+def adicionar_solicitacao(prioridade, identificador, mensagem):
+
+    # Insere a solicitação na fila de prioridade
+    # Menor número representa maior prioridade
+    heapq.heappush(
+        fila,
+        (prioridade, identificador, mensagem)
+    )
+
+
+# Adiciona a primeira solicitação à fila
+adicionar_solicitacao(
+    3,
+    101,
+    "Duvida sobre atividade"
+)
+
+
+# Adiciona a segunda solicitação à fila
+adicionar_solicitacao(
+    1,
+    102,
+    "Plataforma indisponivel"
+)
+
+
+# Adiciona a terceira solicitação à fila
+adicionar_solicitacao(
+    2,
+    103,
+    "Problema de acesso"
+)
+
+
+# Exibe as solicitações conforme a ordem de prioridade
+print("=== ATENDIMENTO DE SOLICITACOES ===")
+
+# Processa a fila enquanto houver solicitações
+while fila:
+
+    # Remove a solicitação de maior prioridade
+    prioridade, identificador, mensagem = heapq.heappop(fila)
+
+    # Exibe os dados da solicitação processada
+    print(
+        "Prioridade:", prioridade,
+        "| Identificador:", identificador,
+        "| Mensagem:", mensagem
+    )
