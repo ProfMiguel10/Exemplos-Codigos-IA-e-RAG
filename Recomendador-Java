@@ -1,0 +1,51 @@
+
+import java.util.*;
+
+public class Recomendador {
+
+    public static void main(String[] args) {
+
+        // Cria um grafo para representar as relações entre disciplinas
+        Map<String, List<String>> grafo = new LinkedHashMap<>();
+
+        // Define as conexões entre as disciplinas
+        grafo.put("Algoritmos", Arrays.asList("Estruturas de Dados"));
+        grafo.put("Estruturas de Dados", Arrays.asList("Inteligencia Artificial"));
+        grafo.put("Banco de Dados", Arrays.asList("Inteligencia Artificial"));
+        grafo.put("Inteligencia Artificial", Arrays.asList("Aprendizado de Maquina"));
+        grafo.put("Aprendizado de Maquina", Arrays.asList("Redes Neurais"));
+        grafo.put("Redes Neurais", Collections.emptyList());
+
+        // Cria uma fila para realizar a busca em largura (BFS)
+        Queue<String> fila = new ArrayDeque<>();
+
+        // Cria um conjunto para armazenar os elementos já visitados
+        Set<String> visitados = new HashSet<>();
+
+        // Adiciona a disciplina inicial à fila e marca como visitada
+        fila.add("Algoritmos");
+        visitados.add("Algoritmos");
+
+        // Percorre o grafo enquanto houver elementos na fila
+        while (!fila.isEmpty()) {
+
+            // Remove o primeiro elemento da fila
+            String atual = fila.remove();
+
+            // Exibe a disciplina que está sendo visitada
+            System.out.println("Visitando: " + atual);
+
+            // Percorre os conteúdos relacionados à disciplina atual
+            for (String vizinho : grafo.getOrDefault(
+                    atual, Collections.emptyList())) {
+
+                // Verifica se o conteúdo ainda não foi visitado
+                if (visitados.add(vizinho)) {
+
+                    // Adiciona o conteúdo à fila para continuar a busca
+                    fila.add(vizinho);
+                }
+            }
+        }
+    }
+}
