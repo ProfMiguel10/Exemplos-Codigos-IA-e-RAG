@@ -1,0 +1,13 @@
+# Grafo que representa as relações entre disciplinas
+grafo = {
+    "Algoritmos": ["Estruturas de Dados"],
+    "Estruturas de Dados": ["Inteligencia Artificial"],
+    "Banco de Dados": ["Inteligencia Artificial"],
+    "Inteligencia Artificial": ["Aprendizado de Maquina"],
+    "Aprendizado de Maquina": ["Redes Neurais"],
+    "Redes Neurais": []
+}
+
+# Percorre o grafo e apresenta as disciplinas relacionadas
+for disciplina, relacionadas in grafo.items():
+    print(disciplina, "->", relacionadas)
