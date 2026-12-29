@@ -1,0 +1,93 @@
+
+# Importa a biblioteca de expressões regulares
+import re
+
+
+# Define as palavras-chave de cada categoria de atendimento
+palavras_categoria = {
+
+    "academico": [
+        "nota",
+        "notas",
+        "prova",
+        "disciplina",
+        "professor",
+        "matricula",
+        "curso",
+        "avaliacao"
+    ],
+
+    "tecnico": [
+        "acessar",
+        "acesso",
+        "plataforma",
+        "senha",
+        "login",
+        "sistema",
+        "erro",
+        "internet"
+    ],
+
+    "financeiro": [
+        "pagamento",
+        "mensalidade",
+        "boleto",
+        "financeiro",
+        "cobranca",
+        "parcelas",
+        "reembolso"
+    ]
+
+}
+
+
+# Função para classificar as solicitações dos estudantes
+def classificar_solicitacao(mensagem):
+
+    # Identifica as palavras existentes na mensagem
+    # e converte todas para letras minúsculas
+    palavras = set(
+        re.findall(r"\w+", mensagem.lower())
+    )
+
+    # Dicionário que armazenará a pontuação de cada categoria
+    pontuacoes = {}
+
+    # Percorre todas as categorias e suas palavras-chave
+    for categoria, termos in palavras_categoria.items():
+
+        # Conta quantos termos da categoria aparecem na mensagem
+        pontuacoes[categoria] = sum(
+            1 for termo in termos if termo in palavras
+        )
+
+    # Identifica a categoria com maior pontuação
+    melhor_categoria = max(
+        pontuacoes,
+        key=pontuacoes.get
+    )
+
+    # Verifica se nenhuma palavra-chave foi encontrada
+    if pontuacoes[melhor_categoria] == 0:
+        return "indefinido"
+
+    # Retorna a categoria identificada
+    return melhor_categoria
+
+
+# Lista de mensagens enviadas pelos estudantes
+mensagens = [
+    "Preciso consultar minha nota",
+    "Nao consigo acessar a plataforma",
+    "Quero verificar o pagamento da mensalidade"
+]
+
+
+# Percorre as mensagens e realiza a classificação
+for mensagem in mensagens:
+
+    # Classifica a solicitação recebida
+    categoria = classificar_solicitacao(mensagem)
+
+    # Exibe a mensagem e sua respectiva categoria
+    print(mensagem, "->", categoria)
