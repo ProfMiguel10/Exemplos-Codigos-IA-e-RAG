@@ -1,0 +1,52 @@
+
+# Lista de documentos com títulos e respectivos conteúdos
+documentos = [
+
+    {
+        # Primeiro documento: informações sobre estágio
+        "titulo": "Estagio",
+
+        # Texto explicativo sobre os requisitos de estágio
+        "texto": (
+            "O estudante deve verificar os requisitos "
+            "e a documentacao exigida."
+        )
+    },
+
+    {
+        # Segundo documento: informações sobre avaliações
+        "titulo": "Avaliacao",
+
+        # Texto explicativo sobre as datas das avaliações
+        "texto": (
+            "As datas das avaliacoes devem ser consultadas "
+            "no calendario academico e no ambiente virtual."
+        )
+    },
+
+    {
+        # Terceiro documento: atividades complementares
+        "titulo": "Atividades Complementares",
+
+        # Texto explicativo sobre as atividades complementares
+        "texto": (
+            "Cursos, eventos e projetos podem ser utilizados "
+            "para atividades complementares conforme "
+            "os criterios de validacao do curso."
+        )
+    }
+
+]
+
+
+# Percorre todos os documentos cadastrados
+for documento in documentos:
+
+    # Exibe o título do documento
+    print("Título:", documento["titulo"])
+
+    # Exibe o conteúdo do documento
+    print("Texto:", documento["texto"])
+
+    # Adiciona uma linha em branco para separar os documentos
+    print()
