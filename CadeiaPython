@@ -1,0 +1,72 @@
+
+import hashlib
+import json
+
+# Calcula o hash SHA-256 dos dados recebidos
+def calcular_hash(dados):
+    conteudo = json.dumps(
+        dados,
+        sort_keys=True,
+        ensure_ascii=False
+    )
+
+    return hashlib.sha256(
+        conteudo.encode("utf-8")
+    ).hexdigest()
+
+
+# Classe que representa um registro da cadeia
+class Registro:
+
+    def __init__(self, evento, hash_anterior):
+        self.evento = evento
+        self.hash_anterior = hash_anterior
+
+        # Dados que serão utilizados para gerar o hash
+        dados = {
+            "evento": self.evento,
+            "hash_anterior": self.hash_anterior
+        }
+
+        # Calcula o hash atual do registro
+        self.hash_atual = calcular_hash(dados)
+
+
+# Cria uma cadeia de registros
+cadeia = []
+
+# Primeiro registro: bloco inicial (Genesis)
+genesis = Registro(
+    "Inicio do historico",
+    "0"
+)
+
+cadeia.append(genesis)
+
+# Segundo registro: emissão de certificado
+cadeia.append(
+    Registro(
+        "Certificado emitido para estudante A",
+        genesis.hash_atual
+    )
+)
+
+# Terceiro registro: validação do certificado
+cadeia.append(
+    Registro(
+        "Certificado validado",
+        cadeia[-1].hash_atual
+    )
+)
+
+
+# Exibe todos os registros da cadeia
+for registro in cadeia:
+
+    print("Evento:", registro.evento)
+
+    print("Hash anterior:", registro.hash_anterior)
+
+    print("Hash atual:", registro.hash_atual)
+
+    print("-" * 40)
