@@ -1,0 +1,58 @@
+
+# Importa a biblioteca de expressões regulares
+import re
+
+# Importa defaultdict para criar automaticamente conjuntos vazios
+from collections import defaultdict
+
+
+# Define os documentos que serão utilizados na busca
+documentos = [
+    {
+        "titulo": "Estagio",
+        "texto": (
+            "O estudante deve verificar os requisitos "
+            "e a documentacao exigida."
+        )
+    },
+    {
+        "titulo": "Avaliacao",
+        "texto": (
+            "As datas das avaliacoes devem ser consultadas "
+            "no calendario academico e no ambiente virtual."
+        )
+    },
+    {
+        "titulo": "Atividades Complementares",
+        "texto": (
+            "Cursos, eventos e projetos podem ser utilizados "
+            "para atividades complementares conforme "
+            "os criterios de validacao do curso."
+        )
+    }
+]
+
+
+# Cria um índice invertido para armazenar palavras e documentos
+indice = defaultdict(set)
+
+
+# Percorre todos os documentos, identificando seus números
+for numero, documento in enumerate(documentos):
+
+    # Extrai as palavras do texto e converte para letras minúsculas
+    palavras = re.findall(
+        r"\w+",
+        documento["texto"].lower()
+    )
+
+    # Percorre todas as palavras encontradas
+    for palavra in palavras:
+
+        # Registra o número do documento associado à palavra
+        indice[palavra].add(numero)
+
+
+# Exibe o índice invertido criado
+print("Índice invertido:")
+print(dict(indice))
