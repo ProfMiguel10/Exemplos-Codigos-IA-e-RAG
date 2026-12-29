@@ -1,0 +1,81 @@
+
+from collections import deque
+
+
+# 1. Grafo que representa as conexões da rede IoT
+rede_iot = {
+
+    "Sensor_Temperatura": ["Gateway"],
+
+    "Sensor_Umidade": ["Gateway"],
+
+    "Gateway": ["Servidor"],
+
+    "Servidor": []
+
+}
+
+
+# 2. Função para encontrar um caminho na rede usando BFS
+def encontrar_caminho(grafo, origem, destino):
+
+    fila = deque([(origem, [origem])])
+
+    visitados = {origem}
+
+    while fila:
+
+        atual, caminho = fila.popleft()
+
+        # Verifica se o destino foi encontrado
+        if atual == destino:
+            return caminho
+
+        # Percorre os dispositivos conectados
+        for vizinho in grafo.get(atual, []):
+
+            if vizinho not in visitados:
+
+                visitados.add(vizinho)
+
+                fila.append(
+                    (vizinho, caminho + [vizinho])
+                )
+
+    return None
+
+
+# 3. Função para analisar a temperatura recebida
+def analisar_temperatura(temperatura, limite=30):
+
+    if temperatura > limite:
+
+        return "ALERTA: temperatura acima do limite."
+
+    return "Temperatura dentro do limite definido."
+
+
+# 4. Simulação de uma leitura recebida pelo sistema
+temperatura_atual = 34
+
+print(analisar_temperatura(temperatura_atual))
+
+
+# 5. Localiza o caminho entre o sensor e o servidor
+caminho = encontrar_caminho(
+    rede_iot,
+    "Sensor_Temperatura",
+    "Servidor"
+)
+
+
+# 6. Exibe o caminho de comunicação
+if caminho:
+
+    print("\nCaminho de comunicação:")
+
+    print(" -> ".join(caminho))
+
+else:
+
+    print("Não foi encontrado um caminho até o servidor.")
