@@ -1,0 +1,66 @@
+
+from collections import deque
+
+# Cria um grafo que representa as relações entre disciplinas
+grafo = {
+    "Algoritmos": ["Estruturas de Dados"],
+    "Estruturas de Dados": ["Inteligencia Artificial"],
+    "Banco de Dados": ["Inteligencia Artificial"],
+    "Inteligencia Artificial": ["Aprendizado de Maquina"],
+    "Aprendizado de Maquina": ["Redes Neurais"],
+    "Redes Neurais": []
+}
+
+
+# Função para recomendar conteúdos utilizando busca em largura (BFS)
+def recomendar_conteudos(grafo, inicio):
+
+    # Armazena os conteúdos que já foram visitados
+    visitados = {inicio}
+
+    # Cria uma fila com o conteúdo inicial
+    fila = deque([inicio])
+
+    # Lista que armazenará os conteúdos recomendados
+    recomendacoes = []
+
+    # Percorre a fila enquanto houver conteúdos
+    while fila:
+
+        # Retira o primeiro elemento da fila
+        atual = fila.popleft()
+
+        # Percorre os conteúdos relacionados ao atual
+        for vizinho in grafo.get(atual, []):
+
+            # Verifica se o conteúdo ainda não foi visitado
+            if vizinho not in visitados:
+
+                # Marca o conteúdo como visitado
+                visitados.add(vizinho)
+
+                # Adiciona o conteúdo à lista de recomendações
+                recomendacoes.append(vizinho)
+
+                # Adiciona o conteúdo à fila para continuar a busca
+                fila.append(vizinho)
+
+    # Retorna a lista de conteúdos recomendados
+    return recomendacoes
+
+
+# Define a disciplina inicial
+disciplina_inicial = "Algoritmos"
+
+# Executa a função de recomendação
+resultado = recomendar_conteudos(
+    grafo,
+    disciplina_inicial
+)
+
+# Exibe os conteúdos recomendados
+print("Conteúdos recomendados para:", disciplina_inicial)
+
+# Percorre a lista e apresenta cada conteúdo
+for conteudo in resultado:
+    print("-", conteudo)
