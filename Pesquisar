@@ -1,0 +1,107 @@
+
+# Importa a biblioteca de expressões regulares
+import re
+
+# Importa defaultdict para criar dicionários automaticamente
+from collections import defaultdict
+
+
+# 1. Cadastro dos documentos
+documentos = [
+    {
+        "titulo": "Estagio",
+        "texto": (
+            "O estudante deve verificar os requisitos "
+            "e a documentacao exigida."
+        )
+    },
+    {
+        "titulo": "Avaliacao",
+        "texto": (
+            "As datas das avaliacoes devem ser consultadas "
+            "no calendario academico e no ambiente virtual."
+        )
+    },
+    {
+        "titulo": "Atividades Complementares",
+        "texto": (
+            "Cursos, eventos e projetos podem ser utilizados "
+            "para atividades complementares conforme "
+            "os criterios de validacao do curso."
+        )
+    }
+]
+
+
+# 2. Criação do índice invertido
+indice = defaultdict(set)
+
+# Percorre todos os documentos
+for numero, documento in enumerate(documentos):
+
+    # Extrai as palavras do texto e converte para minúsculas
+    palavras = re.findall(
+        r"\w+",
+        documento["texto"].lower()
+    )
+
+    # Associa cada palavra ao número do documento
+    for palavra in palavras:
+        indice[palavra].add(numero)
+
+
+# 3. Função para pesquisar documentos
+def pesquisar(pergunta):
+
+    # Extrai as palavras da pergunta
+    palavras = re.findall(
+        r"\w+",
+        pergunta.lower()
+    )
+
+    # Cria um dicionário para armazenar as pontuações
+    pontuacoes = defaultdict(int)
+
+    # Percorre as palavras da pergunta
+    for palavra in palavras:
+
+        # Busca os documentos associados à palavra
+        for numero in indice.get(palavra, set()):
+
+            # Aumenta a pontuação do documento encontrado
+            pontuacoes[numero] += 1
+
+    # Ordena os documentos pela pontuação, da maior para a menor
+    ordenados = sorted(
+        pontuacoes.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    # Retorna os documentos encontrados com suas pontuações
+    return [
+        {
+            "titulo": documentos[numero]["titulo"],
+            "texto": documentos[numero]["texto"],
+            "pontuacao": pontuacao
+        }
+        for numero, pontuacao in ordenados
+    ]
+
+
+# 4. Executa uma pesquisa
+resultados = pesquisar(
+    "Quais sao os requisitos do estagio?"
+)
+
+
+# 5. Exibe os resultados encontrados
+print("Resultados da pesquisa:")
+print("------------------------")
+
+for resultado in resultados:
+
+    print("Título:", resultado["titulo"])
+    print("Pontuação:", resultado["pontuacao"])
+    print("Texto:", resultado["texto"])
+    print("------------------------")
