@@ -1,0 +1,54 @@
+
+# Importa deque para trabalhar com filas
+from collections import deque
+
+
+# Função para recomendar conteúdos utilizando um grafo
+def recomendar_conteudos(grafo, inicio):
+
+    # Cria um conjunto para armazenar os conteúdos já visitados
+    visitados = {inicio}
+
+    # Cria uma fila contendo o conteúdo inicial
+    fila = deque([inicio])
+
+    # Lista que armazenará os conteúdos recomendados
+    recomendacoes = []
+
+    # Percorre os conteúdos enquanto houver elementos na fila
+    while fila:
+
+        # Retira o primeiro conteúdo da fila
+        atual = fila.popleft()
+
+        # Percorre os conteúdos relacionados ao conteúdo atual
+        for vizinho in grafo.get(atual, []):
+
+            # Verifica se o conteúdo ainda não foi visitado
+            if vizinho not in visitados:
+
+                # Marca o conteúdo como visitado
+                visitados.add(vizinho)
+
+                # Adiciona o conteúdo à lista de recomendações
+                recomendacoes.append(vizinho)
+
+                # Adiciona o conteúdo à fila para continuar a busca
+                fila.append(vizinho)
+
+    # Retorna a lista de conteúdos recomendados
+    return recomendacoes
+
+
+# Executa a função a partir da disciplina Algoritmos
+resultado = recomendar_conteudos(
+    grafo,
+    "Algoritmos"
+)
+
+# Exibe os conteúdos recomendados
+print("Conteúdos recomendados:")
+
+# Percorre a lista e imprime cada conteúdo
+for conteudo in resultado:
+    print("-", conteudo)
