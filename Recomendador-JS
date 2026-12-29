@@ -1,0 +1,66 @@
+
+const grafo = {
+    "Algoritmos": ["Estruturas de Dados"],
+    "Estruturas de Dados": ["Inteligencia Artificial"],
+    "Banco de Dados": ["Inteligencia Artificial"],
+    "Inteligencia Artificial": ["Aprendizado de Maquina"],
+    "Aprendizado de Maquina": ["Redes Neurais"],
+    "Redes Neurais": []
+};
+
+// Função para recomendar conteúdos utilizando busca em largura (BFS)
+function recomendar(grafo, inicio) {
+
+    // Cria uma fila com a disciplina inicial
+    const fila = [inicio];
+
+    // Armazena os conteúdos que já foram visitados
+    const visitados = new Set([inicio]);
+
+    // Lista que armazenará as recomendações
+    const recomendacoes = [];
+
+    // Controla a posição atual da fila
+    let indice = 0;
+
+    // Percorre a fila enquanto houver elementos
+    while (indice < fila.length) {
+
+        // Obtém o próximo elemento da fila
+        const atual = fila[indice++];
+
+        // Percorre os conteúdos relacionados
+        for (const vizinho of grafo[atual] ?? []) {
+
+            // Verifica se o conteúdo ainda não foi visitado
+            if (!visitados.has(vizinho)) {
+
+                // Marca o conteúdo como visitado
+                visitados.add(vizinho);
+
+                // Adiciona o conteúdo às recomendações
+                recomendacoes.push(vizinho);
+
+                // Adiciona o conteúdo à fila
+                fila.push(vizinho);
+            }
+        }
+    }
+
+    // Retorna todos os conteúdos recomendados
+    return recomendacoes;
+}
+
+// Define a disciplina inicial
+const disciplinaInicial = "Algoritmos";
+
+// Executa a função de recomendação
+const resultado = recomendar(grafo, disciplinaInicial);
+
+// Exibe o título e os conteúdos recomendados
+console.log("Conteúdos recomendados para: " + disciplinaInicial);
+
+// Percorre e apresenta cada recomendação
+for (const conteudo of resultado) {
+    console.log("- " + conteudo);
+}
