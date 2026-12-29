@@ -1,0 +1,95 @@
+
+from collections import deque
+
+
+# 1. Representação do grafo de aprendizagem
+grafo = {
+
+    "Lógica de programação": [
+        "Python"
+    ],
+
+    "Python": [
+        "Análise de dados",
+        "Estruturas de dados"
+    ],
+
+    "Análise de dados": [
+        "Estatística"
+    ],
+
+    "Estatística": [
+        "Aprendizado de máquina"
+    ],
+
+    "Estruturas de dados": [
+        "Aprendizado de máquina"
+    ],
+
+    "Aprendizado de máquina": [
+        "Inteligência Artificial"
+    ],
+
+    "Inteligência Artificial": []
+
+}
+
+
+# 2. Função para encontrar o caminho usando BFS
+def encontrar_caminho(grafo, origem, destino):
+
+    # Cria uma fila com o ponto de partida
+    fila = deque([(origem, [origem])])
+
+    # Registra os nós já visitados
+    visitados = {origem}
+
+    while fila:
+
+        # Remove o primeiro elemento da fila
+        atual, caminho = fila.popleft()
+
+        # Verifica se chegou ao destino
+        if atual == destino:
+            return caminho
+
+        # Explora os vizinhos do nó atual
+        for vizinho in grafo.get(atual, []):
+
+            if vizinho not in visitados:
+
+                visitados.add(vizinho)
+
+                # Adiciona o vizinho e o caminho atualizado
+                fila.append(
+                    (vizinho, caminho + [vizinho])
+                )
+
+    # Retorna None caso não encontre um caminho
+    return None
+
+
+# 3. Define a origem e o destino
+origem = "Lógica de programação"
+
+destino = "Inteligência Artificial"
+
+
+# 4. Executa a busca
+caminho = encontrar_caminho(
+    grafo,
+    origem,
+    destino
+)
+
+
+# 5. Exibe o resultado
+if caminho:
+
+    print("Caminho de aprendizagem:")
+
+    print(" -> ".join(caminho))
+
+else:
+
+    print("Não foi encontrado um caminho.")
